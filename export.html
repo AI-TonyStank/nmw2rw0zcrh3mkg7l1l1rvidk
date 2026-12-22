@@ -1,0 +1,15 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Esporta</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#f6f6f6;color:#222}.c{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1)}h1{font-size:22px;margin:0 0 12px}button{width:100%;padding:18px;font-size:20px;font-weight:700;border:0;border-radius:12px;background:#f5a623;color:#222}#s{margin-top:12px;font-size:16px;font-weight:600}textarea{display:none;width:100%;box-sizing:border-box;margin-top:10px;height:140px;font:13px monospace;border-radius:8px;padding:6px}</style></head>
+<body><div class="c"><h1>Esporta le tue spunte</h1><button id="b" type="button">📋 Copia le mie spunte</button><div id="s"></div><textarea id="t" readonly></textarea></div>
+<script>
+function getData(){var d={},n=0,ks=[];try{for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));}catch(e){}
+ks.forEach(function(k){if(k&&k.indexOf('nyc2026_')===0){d[k]=localStorage.getItem(k);n++;}});return{d:d,n:n};}
+var s=document.getElementById('s'),t=document.getElementById('t');
+var NONE='Nessuna spunta trovata in questo browser. Prova ad aprire questo link nello stesso browser (Safari o Chrome) in cui usavi la guida.';
+var r0=getData();s.textContent=r0.n?('Trovate '+r0.n+' spunte in questo browser. Tocca il pulsante per copiarle.'):NONE;
+document.getElementById('b').addEventListener('click',function(){var r=getData();if(!r.n){s.textContent=NONE;t.style.display='none';return;}
+var str=JSON.stringify(r.d);t.value=str;t.style.display='block';t.focus();t.select();try{t.setSelectionRange(0,str.length);}catch(e){}
+var msg='✅ Copiato! ('+r.n+' spunte trovate) Ora incolla in chat.';
+function fb(){try{t.select();document.execCommand('copy');}catch(e){}s.textContent=msg;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str).then(function(){s.textContent=msg;},fb);}else fb();});
+<\/script></body></html>
