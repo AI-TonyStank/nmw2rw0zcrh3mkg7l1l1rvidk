@@ -12,4 +12,4 @@ var str=JSON.stringify(r.d);t.value=str;t.style.display='block';t.focus();t.sele
 var msg='✅ Copiato! ('+r.n+' spunte trovate) Ora incolla in chat.';
 function fb(){try{t.select();document.execCommand('copy');}catch(e){}s.textContent=msg;}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str).then(function(){s.textContent=msg;},fb);}else fb();});
-<\/script></body></html>
+</script></body></html>
